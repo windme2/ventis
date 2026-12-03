@@ -368,6 +368,27 @@ html.is-loading {
   line-height: 0.8;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
+  display: flex;
+}
+/* one window per digit; the strip of 0-9 behind it slides on the compositor */
+.loader-col {
+  display: block;
+  height: 1em;
+  /* takes up 0.8em, like the old 0.8 line height, while the glyph keeps its full 1em window */
+  margin: -0.1em 0;
+  /* clip only top and bottom: the tight letter-spacing makes the box narrower than the glyph */
+  overflow-x: visible;
+  overflow-y: clip;
+  vertical-align: top;
+  line-height: 1;
+}
+.loader-strip {
+  display: flex;
+  flex-direction: column;
+  animation-duration: 14s;
+  animation-timing-function: step-end;
+  animation-fill-mode: forwards;
+  will-change: transform;
 }
 
 .sr {

@@ -71,4 +71,4 @@ Key sounds are cut from these CC0 recordings on [Freesound](https://freesound.or
 
 ## License
 
-© 2026 windyoncloud. All rights reserved.
+© 2026 Ventis by windyoncloud. All rights reserved.

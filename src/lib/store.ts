@@ -17,7 +17,7 @@ export interface Pose {
 
 // One pose per page section, in document order.
 export const POSES: Pose[] = [
-  { x: 0.04, y: -0.17, ny: 0.0, rx: 0.9, ry: -0.42, rz: 0, scale: 0.8, explode: 0, desk: 0 }, // hero
+  { x: 0, y: 0.03, ny: 0.0, rx: 0.9, ry: -0.42, rz: 0, scale: 0.8, explode: 0, desk: 0 }, // hero, centred on the wordmark
   { x: 0, y: -0.29, ny: -0.3, rx: 1.2, ry: 0, rz: 0, scale: 0.88, explode: 0, desk: 0 }, // typing
   { x: -0.2, y: -0.02, ny: -0.32, rx: 0.78, ry: 0.42, rz: 0, scale: 0.7, explode: 0.45, desk: 0 }, // switches
   { x: 0.17, y: -0.1, ny: -0.38, rx: 0.5, ry: -0.6, rz: 0, scale: 0.68, explode: 1, desk: 0 }, // layers

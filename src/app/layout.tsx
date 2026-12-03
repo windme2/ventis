@@ -10,7 +10,7 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : 'http://localhost:3000'),
   ),
-  title: 'Ventis-75 — a mechanical keyboard you can take apart in the browser',
+  title: 'Ventis-75 | Mechanical keyboard you can take apart in the browser',
   description:
     'Interactive 3D product page for the Ventis-75, a 75% aluminium mechanical keyboard. Type on it, pull it apart, change its finish.',
   applicationName: 'Ventis-75',

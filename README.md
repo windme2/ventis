@@ -4,12 +4,10 @@
 
 Ventis-75 is a concept 75% board I made to try out scroll-driven 3D in the browser. Type on it, pull it apart, swap the switches and change the finish.
 
-**[Live demo](#)** · coming soon
-
 ![Ventis-75 hero](docs/hero.jpg)
 
-| Switches | Anatomy | Finishes |
-| --- | --- | --- |
+| Switches                       | Anatomy                           | Finishes                               |
+| ------------------------------ | --------------------------------- | -------------------------------------- |
 | ![Switches](docs/switches.jpg) | ![Exploded view](docs/layers.jpg) | ![Persimmon finish](docs/finishes.jpg) |
 
 ## Features
@@ -18,6 +16,8 @@ Ventis-75 is a concept 75% board I made to try out scroll-driven 3D in the brows
 - Four switches (Red, Brown, Blue, Black), each with its own stem colour, force curve and recorded sound.
 - Scroll to explode the board into seven layers; hover a part in the list to lift it out.
 - Four finishes: Basalt, Signal, Persimmon and Sakura. Click the knob to cycle them.
+- A desk shot with a deskmat, a coiled cable and a soft shadow, all coloured from the current finish.
+- Header links fade to the section instead of scrolling the board through every pose on the way.
 - Works on phones (tap the keys), falls back to a flat SVG if WebGL isn't available, and respects reduced motion.
 
 ## Stack
@@ -26,14 +26,16 @@ Next.js 16, React Three Fiber + drei, three.js, GSAP ScrollTrigger and the Web A
 
 ## Running it
 
-Needs Node 20.9+.
+Needs Node 20.9+ and [pnpm](https://pnpm.io).
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-`npm run build && npm start` for a production build. Add `?nogl` to the URL to see the no-WebGL fallback.
+`pnpm build && pnpm start` for a production build. Add `?nogl` to the URL to see the no-WebGL fallback.
+
+When deploying outside Vercel, set `NEXT_PUBLIC_SITE_URL` to the site's address so the share image gets an absolute URL.
 
 ## Notes
 
@@ -47,11 +49,14 @@ The first version synthesised the key sounds and they sounded fake, so I swapped
 
 - `src/components/Experience.tsx`: the page, scroll animation and keyboard input
 - `src/components/Scene.tsx`: canvas, lighting and camera rig
+- `src/components/Cable.tsx`: the coiled cable on the desk
+- `src/components/Loader.tsx`: the loading counter
 - `src/components/keyboard/`: the 3D model (`Keyboard.tsx`), geometry, textures and key layout
 - `src/lib/store.ts`: section poses, finishes and switches
 - `src/lib/content.ts`: page copy and speed-test sentences
 - `src/lib/sound.ts`: key sounds
-- `src/lib/site.ts`: name and footer links
+- `src/lib/speedTest.ts`: WPM and accuracy
+- `src/lib/site.ts`: name, author and footer links
 
 To add a finish or switch, add an entry to `COLORWAYS` or `SWITCHES` in `store.ts` (a new switch also needs a sound in `public/sounds/`). Camera angles per section are in `POSES`.
 

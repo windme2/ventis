@@ -22,7 +22,6 @@ interface Props {
 export default function Loader({ ready, onReveal }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
-  const bar = useRef<HTMLSpanElement>(null);
   const value = useRef({ v: 0 });
   const creep = useRef<gsap.core.Tween | null>(null);
   const started = useRef(0);
@@ -30,7 +29,6 @@ export default function Loader({ ready, onReveal }: Props) {
   const render = () => {
     const v = Math.round(value.current.v);
     if (num.current) num.current.textContent = String(v).padStart(3, '0');
-    if (bar.current) bar.current.style.transform = `scaleX(${v / 100})`;
   };
 
   useGSAP(
@@ -59,12 +57,11 @@ export default function Loader({ ready, onReveal }: Props) {
     if (reduced) {
       tl.add(onReveal).to(el, { autoAlpha: 0, duration: 0.3 });
     } else {
-      tl.to(el.querySelectorAll('.loader-num, .loader-meta'), {
+      tl.to(num.current, {
         yPercent: -60,
         autoAlpha: 0,
         duration: 0.55,
         ease: 'power3.in',
-        stagger: 0.05,
         delay: 0.15,
       })
         .add(onReveal, '-=0.1')
@@ -77,14 +74,8 @@ export default function Loader({ ready, onReveal }: Props) {
 
   return (
     <div ref={root} className="loader" role="progressbar" aria-label="Loading Ventis-75" aria-busy={!ready}>
-      <div className="loader-meta">
-        <span>Ventis-75</span>
-      </div>
       <span className="loader-num" ref={num} aria-hidden>
         000
-      </span>
-      <span className="loader-bar" aria-hidden>
-        <span ref={bar} />
       </span>
     </div>
   );

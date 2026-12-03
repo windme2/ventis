@@ -2,6 +2,7 @@
  * Who made the site and where to find them. Leave a link empty to hide it from the footer.
  */
 export const SITE = {
+  name: 'Ventis',
   author: 'windyoncloud',
   year: 2026,
   links: [

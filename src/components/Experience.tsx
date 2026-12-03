@@ -991,7 +991,7 @@ export default function Experience() {
 
       <footer className="foot" inert={!revealed}>
         <span>
-          © {SITE.year} {SITE.author}
+          © {SITE.year} {SITE.name} by {SITE.author}
         </span>
         {SITE.links
           .filter((l) => l.href)

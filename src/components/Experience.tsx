@@ -39,6 +39,7 @@ import {
   prefersReducedMotion,
   storage,
 } from "@/lib/browser";
+import { setFavicon } from "@/lib/favicon";
 import { preloadSounds, setSoundEnabled } from "@/lib/sound";
 import { SITE } from "@/lib/site";
 import {
@@ -204,6 +205,9 @@ export default function Experience() {
       }
     }
   };
+
+  // the tab icon wears the current finish
+  useEffect(() => setFavicon(colorway, cw === 0), [colorway, cw]);
 
   useEffect(() => {
     // while a test runs, Space types a space instead of scrolling the page
